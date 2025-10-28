@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ settings.name_site }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f6f8fa;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #0a74da;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .logo img {
+            height: 100px;
+            border-radius: 12px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #0a74da;
+        }
+
+        .info {
+            margin-top: 20px;
+        }
+
+        .info p {
+            font-size: 1.1em;
+            margin: 8px 0;
+        }
+
+        footer {
+            background: #0a74da;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            {% if settings.logo_site %}
+                <img src="{{ settings.logo_site.url }}" alt="Логотип сайта">
+            {% endif %}
+            <h1>{{ settings.name_site }}</h1>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2>Описание сайта</h2>
+        <p>{{ settings.description_site }}</p>
+
+        <div class="info">
+            <h2>Контактная информация</h2>
+            <p><strong>Телефон:</strong> {{ settings.number_site }}</p>
+            <p><strong>Электронная почта:</strong> {{ settings.email_site }}</p>
+            <p><strong>Адрес:</strong> {{ settings.locate }}</p>
+        </div>
+    </div>
+
+    <footer>
+        &copy; {{ settings.name_site }} — Все права защищены.
+    </footer>
+</body>
+</html>
